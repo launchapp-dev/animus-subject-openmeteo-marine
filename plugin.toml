@@ -1,0 +1,64 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-openmeteo-marine"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Open-Meteo marine forecasts subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-openmeteo-marine"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "openmeteo.marine/list",
+  "openmeteo.marine/get",
+  "openmeteo.marine/schema",
+  "health/check",
+]
+subject_kinds = ["openmeteo.marine"]
+
+[[env]]
+key = "OPENMETEO_MARINE_LATITUDE"
+description = "Optional latitude. Defaults to 37.75."
+required = false
+
+[[env]]
+key = "OPENMETEO_MARINE_LONGITUDE"
+description = "Optional longitude. Defaults to -122.5."
+required = false
+
+[[env]]
+key = "OPENMETEO_MARINE_LOCATION_LABEL"
+description = "Optional human-readable marine location label."
+required = false
+
+[[env]]
+key = "OPENMETEO_MARINE_TIMEZONE"
+description = "Optional timezone. Defaults to auto."
+required = false
+
+[[env]]
+key = "OPENMETEO_MARINE_FORECAST_DAYS"
+description = "Optional marine forecast days from 1 to 16. Defaults to 3."
+required = false
+
+[[env]]
+key = "OPENMETEO_MARINE_API_URL"
+description = "Optional Open-Meteo Marine API base URL. Defaults to https://marine-api.open-meteo.com/v1."
+required = false
+
+[[env]]
+key = "OPENMETEO_MARINE_LOCAL_QUERY"
+description = "Optional local text query applied to marine forecasts after fetch."
+required = false
+
+[[env]]
+key = "OPENMETEO_MARINE_LIMIT"
+description = "Optional maximum marine forecast count from 1 to 16. Defaults to forecast days."
+required = false
